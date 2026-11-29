@@ -11,7 +11,7 @@ function salvarCarrinho(carrinho) {
     localStorage.setItem(CHAVE, JSON.stringify(carrinho));
 }
 
-// Chame esta função a partir dos botões "Adicionar" das outras páginas
+
 function adicionarAoCarrinho(produto) {
     const carrinho = lerCarrinho();
     const existente = carrinho.find((i) => i.id === produto.id);
@@ -40,7 +40,7 @@ function removerItem(id) {
 
 function renderizar() {
     const lista = document.getElementById("carrinho-itens");
-    if (!lista) return; // não está na página do carrinho
+    if (!lista) return; 
 
     const carrinho = lerCarrinho();
 
@@ -76,7 +76,7 @@ function renderizar() {
 }
 
 document.addEventListener("click", (e) => {
-    // Botões de adicionar (em qualquer página)
+   
     const add = e.target.closest(".btn-adicionar");
     if (add) {
         adicionarAoCarrinho({
@@ -94,7 +94,7 @@ document.addEventListener("click", (e) => {
         return;
     }
 
-    // Ações dentro do carrinho
+    
     const btn = e.target.closest("[data-acao]");
     if (!btn) return;
     const id = btn.dataset.id;
@@ -112,7 +112,7 @@ document.getElementById("btn-finalizar")?.addEventListener("click", () => {
     const carrinho = lerCarrinho();
     if (carrinho.length === 0) return alert("Seu carrinho está vazio.");
 
-    // Envia o pedido pelo WhatsApp da agência
+    
     const linhas = carrinho.map((i) => `• ${i.qtd}x ${i.nome} - ${moeda(i.preco * i.qtd)}`);
     const total = moeda(carrinho.reduce((s, i) => s + i.preco * i.qtd, 0));
     const msg = `Olá! Gostaria de reservar:\n${linhas.join("\n")}\nTotal: ${total}`;

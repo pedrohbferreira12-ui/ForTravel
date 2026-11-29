@@ -2,6 +2,16 @@
   box-sizing: border-box;
 }
 
+:root {
+  --cor-primaria: #4A6F99;
+  --cor-escura: #24394B;
+  --cor-clara: #F3EEE8;
+  --cor-texto: #24292c;
+  --cor-texto-claro: #F3EEE8;
+  --espaco-secao: clamp(3rem, 8vw, 6rem);
+  --raio: 8px;
+}
+
 html,
 body {
   width: 100%;
@@ -63,16 +73,11 @@ header nav a:focus-visible {
 }
 
 main {
-  width: min(1200px, 100%);
-  margin: 0 auto;
-  padding: 32px 32px 0;
-}
-
-main {
   display: block;
   width: 100%;
+  margin: 0;
+  padding: 0;
 }
-
 
 main .eyebrow {
   display: inline-block;
@@ -97,33 +102,33 @@ main p {
 
 
 .parceiros {
-  padding: var(--espaco-secao) 1.25rem;
+  padding: var(--espaco-secao) clamp(1rem, 5vw, 3rem);
   background: linear-gradient(135deg, var(--cor-escura), #1e293b);
   color: #fff;
 }
 
 .parceiros-conteudo {
-  max-width: 800px;
+  width: min(800px, 100%);
   margin: 0 auto;
   text-align: center;
-  color: #24292c;
-  padding: 2.5rem;
+  color: #fff;
+  padding: clamp(1rem, 4vw, 2.5rem);
   border-radius: var(--raio);
 }
 
 .parceiros .eyebrow {
-  color: #60a5fa;
+  color: #fff4b4;
 }
 
 .parceiros h2 {
-  color: #60a5fa;
+  color: #fff;
 }
 
 .parceiros-descricao {
   max-width: 65ch;
   margin-inline: auto;
   color: var(--cor-texto-claro);
-  font-size: 1.05rem;
+  font-size: clamp(1rem, 2vw, 1.125rem);
 }
 
 
@@ -171,7 +176,7 @@ main p {
 }
 
 .contato-cabecalho {
-  max-width: 720px;
+  width: min(720px, 100%);
   margin: 0 auto;
   text-align: center;
 }
@@ -293,6 +298,47 @@ footer>a {
   line-height: 1;
 }
 
+@media (max-width: 760px) {
+  header .cabecalho {
+    min-height: 0;
+    padding: 12px 20px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  header .imagemsimbolo {
+    width: 88px;
+    max-height: 60px;
+  }
+
+  header nav {
+    width: 100%;
+  }
+
+  header nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 16px;
+  }
+
+  header nav a {
+    font-size: 0.9rem;
+  }
+
+  .parceiros {
+    padding: 3rem 1rem;
+  }
+
+  .parceiros-conteudo {
+    padding: 1rem 0;
+  }
+
+  .contato-parceiros {
+    padding: 3rem 1rem;
+  }
+}
+
 @media (max-width: 600px) {
   .botao {
     width: 100%;
@@ -361,6 +407,20 @@ footer>a {
 }
 
 @media (max-width: 480px) {
+  .parceiros {
+    padding: 2.5rem 1rem;
+  }
+
+  .parceiros h2,
+  .contato-cabecalho h2 {
+    font-size: clamp(1.65rem, 8vw, 2rem);
+  }
+
+  .parceiros-descricao,
+  .contato-cabecalho p:last-child {
+    font-size: 1rem;
+  }
+
   header .cabecalho {
     padding: 8px 16px 14px;
     gap: 4px;

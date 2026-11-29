@@ -13,23 +13,29 @@ body {
     line-height: 1.5;
 }
 
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
 header {
     width: 100%;
     background: #4A6F99;
 }
 
 header .cabecalho {
-    width: min(1200px, 100%);
+    width: min(1440px, 100%);
     min-height: 92px;
     margin: 0 auto;
-    padding: 8px 32px;
+    padding: 8px clamp(16px, 3vw, 40px);
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 28px;
 }
 
-header .cabecalho > a {
+header .cabecalho>a {
     display: block;
     flex-shrink: 0;
 }
@@ -63,29 +69,31 @@ header nav a:focus-visible {
 }
 
 .carrinho-pagina {
-    width: min(1100px, 100%);
+    width: min(1440px, 100%);
+    flex: 1;
     margin: 0 auto;
-    padding: 40px 24px 64px;
+    padding: clamp(28px, 4vw, 56px) clamp(16px, 4vw, 48px)
+        clamp(48px, 6vw, 80px);
 }
 
 .carrinho-pagina h2 {
     margin: 0 0 24px;
-    font-size: 2rem;
+    font-size: clamp(1.75rem, 2.4vw, 2.5rem);
 }
 
 .carrinho-layout {
     display: grid;
-    grid-template-columns: 1fr 300px;
-    gap: 24px;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+    gap: clamp(16px, 2vw, 28px);
     align-items: start;
 }
 
 .item {
     display: grid;
-    grid-template-columns: 80px 1fr auto auto auto;
+    grid-template-columns: 80px minmax(0, 1fr) auto auto auto;
     align-items: center;
-    gap: 16px;
-    padding: 14px;
+    gap: clamp(10px, 1.2vw, 18px);
+    padding: clamp(12px, 1.5vw, 20px);
     margin-bottom: 12px;
     background: #fff;
     border-radius: 10px;
@@ -99,8 +107,19 @@ header nav a:focus-visible {
     border-radius: 6px;
 }
 
-.item-info h4 { margin: 0 0 4px; }
-.item-info p { margin: 0; color: #555; }
+.item-info h4 {
+    margin: 0 0 4px;
+}
+
+.item-info p {
+    margin: 0;
+    color: #555;
+}
+
+.item-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
 
 .item-qtd {
     display: flex;
@@ -119,7 +138,10 @@ header nav a:focus-visible {
     cursor: pointer;
 }
 
-.item-qtd button:hover { background: #4A6F99; color: #fff; }
+.item-qtd button:hover {
+    background: #4A6F99;
+    color: #fff;
+}
 
 .item-remover {
     border: 0;
@@ -143,8 +165,13 @@ header nav a:focus-visible {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
-.carrinho-resumo h3 { margin: 0 0 16px; }
-.carrinho-resumo p { margin: 8px 0; }
+.carrinho-resumo h3 {
+    margin: 0 0 16px;
+}
+
+.carrinho-resumo p {
+    margin: 8px 0;
+}
 
 .btn-finalizar,
 .btn-limpar,
@@ -159,12 +186,21 @@ header nav a:focus-visible {
 }
 
 .btn-finalizar,
-.btn-adicionar { background: #4A6F99; color: #F3EEE8; }
+.btn-adicionar {
+    background: #4A6F99;
+    color: #F3EEE8;
+}
 
 .btn-finalizar:hover,
-.btn-adicionar:hover { background: #3a5a7c; }
+.btn-adicionar:hover {
+    background: #3a5a7c;
+}
 
-.btn-limpar { background: transparent; color: #a33; border: 1px solid #a33; }
+.btn-limpar {
+    background: transparent;
+    color: #a33;
+    border: 1px solid #a33;
+}
 
 .popup-overlay {
     position: fixed;
@@ -173,16 +209,18 @@ header nav a:focus-visible {
     display: flex;
     align-items: center;
     justify-content: center;
-  }
-  .popup-overlay[hidden] {
+}
+
+.popup-overlay[hidden] {
     display: none;
-  }
-  .popup-box {
+}
+
+.popup-box {
     background: #fff;
     padding: 20px;
     border-radius: 8px;
-    max-width: 400px;
-  }
+    width: min(400px, calc(100% - 32px));
+}
 
 footer {
     position: relative;
@@ -206,7 +244,7 @@ footer .titulo-links-rodape {
     font-weight: 700;
 }
 
-footer .info-rodape > a {
+footer .info-rodape>a {
     width: fit-content;
     margin: 10px 0;
     display: flex;
@@ -217,14 +255,14 @@ footer .info-rodape > a {
     text-decoration: none;
 }
 
-footer .info-rodape > a:hover,
-footer .info-rodape > a:focus-visible,
+footer .info-rodape>a:hover,
+footer .info-rodape>a:focus-visible,
 footer .rodape a:hover,
 footer .rodape a:focus-visible {
     color: #fff4b4;
 }
 
-footer .info-rodape > p {
+footer .info-rodape>p {
     margin: 10px 0;
     display: flex;
     align-items: flex-start;
@@ -282,7 +320,7 @@ footer .copy {
     text-decoration: none;
 }
 
-footer > a {
+footer>a {
     position: absolute;
     right: max(7vw, calc((100vw - 1200px) / 2));
     bottom: 18px;
@@ -334,21 +372,6 @@ footer > a {
         padding: 72px 28px;
         background-position: center;
     }
-    
-    .carrinho-layout { grid-template-columns: 1fr; }
-
-    .item {
-        grid-template-columns: 70px 1fr auto;
-        grid-template-areas:
-            "img info remover"
-            "img qtd  subtotal";
-    }
-
-    .item img { grid-area: img; width: 70px; }
-    .item-info { grid-area: info; }
-    .item-qtd { grid-area: qtd; }
-    .item-subtotal { grid-area: subtotal; text-align: right; }
-    .item-remover { grid-area: remover; }
 
     .busca-viagem {
         padding: 56px 24px 44px;
@@ -379,9 +402,45 @@ footer > a {
         gap: 22px 24px;
     }
 
-    footer > a {
+    footer>a {
         right: 18px;
         bottom: 17px;
+    }
+}
+
+@media (max-width: 900px) {
+    .carrinho-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .item {
+        grid-template-columns: 70px minmax(0, 1fr) auto;
+        grid-template-areas:
+            "img info remover"
+            "img qtd subtotal";
+    }
+
+    .item img {
+        grid-area: img;
+        width: 70px;
+    }
+
+    .item-info {
+        grid-area: info;
+    }
+
+    .item-qtd {
+        grid-area: qtd;
+    }
+
+    .item-subtotal {
+        grid-area: subtotal;
+        text-align: right;
+        white-space: nowrap;
+    }
+
+    .item-remover {
+        grid-area: remover;
     }
 }
 
@@ -420,8 +479,8 @@ footer > a {
         font-size: 0.95rem;
     }
 
-    footer .info-rodape > a,
-    footer .info-rodape > p {
+    footer .info-rodape>a,
+    footer .info-rodape>p {
         margin: 8px 0;
         font-size: 0.86rem;
         overflow-wrap: anywhere;
@@ -441,13 +500,37 @@ footer > a {
         font-size: 0.74rem;
     }
 
-    footer > a {
+    footer>a {
         right: 20px;
         bottom: 17px;
     }
 }
 
 @media (max-width: 480px) {
+    .carrinho-pagina {
+        padding: 28px 16px 48px;
+    }
+
+    .item {
+        grid-template-columns: 54px minmax(0, 1fr) auto;
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .item img {
+        width: 54px;
+        height: 58px;
+    }
+
+    .item-qtd {
+        gap: 6px;
+    }
+
+    .item-qtd button {
+        width: 28px;
+        height: 28px;
+    }
+
     header .cabecalho {
         padding: 8px 16px 14px;
         gap: 4px;
