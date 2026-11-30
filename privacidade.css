@@ -21,7 +21,6 @@ header {
     object-fit: contain;
 }
 
-
 nav {
     position: static;
 }
@@ -88,13 +87,6 @@ body {
     letter-spacing: 0;
 }
 
-@media (max-width: 650px) {
-    .titulo {
-        min-height: 190px;
-        padding: 30px 20px;
-    }
-}
-
 .conteudo {
     width: 100%;
     margin: 0;
@@ -106,7 +98,7 @@ body {
 
 .conteudo p {
     text-align: justify;
-    font-size: 14px;
+    font-size: 20px;
     margin: 0 0 1em;
     color: #1b2b3a;
 }
@@ -120,28 +112,6 @@ body {
     margin-top: 0;
 }
 
-@media (max-width: 650px) {
-    .cabecalho {
-        flex-direction: column;
-        gap: 8px;
-        padding: 10px 12px;
-    }
-
-    nav ul {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px 14px;
-    }
-
-    nav li {
-        margin: 0;
-    }
-
-    nav a {
-        font-size: 17px;
-    }
-}
 
 footer {
     position: relative;
@@ -166,7 +136,7 @@ footer .titulo-links-rodape {
     font-weight: 700;
 }
 
-footer .info-rodape > a {
+footer .info-rodape>a {
     width: fit-content;
     margin: 10px 0;
     display: flex;
@@ -177,14 +147,14 @@ footer .info-rodape > a {
     text-decoration: none;
 }
 
-footer .info-rodape > a:hover,
-footer .info-rodape > a:focus-visible,
+footer .info-rodape>a:hover,
+footer .info-rodape>a:focus-visible,
 footer .rodape a:hover,
 footer .rodape a:focus-visible {
     color: #fff4b4;
 }
 
-footer .info-rodape > p {
+footer .info-rodape>p {
     margin: 10px 0;
     display: flex;
     align-items: flex-start;
@@ -242,11 +212,41 @@ footer .copy {
     text-decoration: none;
 }
 
-footer > a {
+footer>a {
     position: absolute;
     right: max(7vw, calc((100vw - 1200px) / 2));
     bottom: 18px;
     color: #F3EEE8;
     font-size: 1.5rem;
     line-height: 1;
+}
+
+@media (max-width: 650px) {
+    .titulo {
+        min-height: 190px;
+        padding: 30px 20px;
+    }
+}
+
+@media (max-width: 650px) {
+    .cabecalho {
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px 12px;
+    }
+
+    nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 14px;
+    }
+
+    nav li {
+        margin: 0;
+    }
+
+    nav a {
+        font-size: 17px;
+    }
 }
