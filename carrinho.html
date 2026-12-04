@@ -4,6 +4,7 @@
 <head>
 
     <link rel="stylesheet" href="reset.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="carrinho.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -48,18 +49,67 @@
                 <h3>Resumo</h3>
                 <p>Itens: <strong id="total-itens">0</strong></p>
                 <p>Total: <strong id="total-valor">R$ 0,00</strong></p>
-                <button type="button" class="btn-finalizar" id="btn-finalizar">Finalizar compra</button>
+                <button type="button" class="btn-finalizar" id="btn-finalizar" disabled>Finalizar compra</button>
                 <button type="button" class="btn-limpar" id="btn-limpar">Esvaziar carrinho</button>
+                <section class="pagamentos" id="pagamentos" aria-labelledby="pagamentos-titulo" hidden>
+                    <h4 id="pagamentos-titulo">Escolha a forma de pagamento</h4>
+                    <label class="forma-pagamento">
+                        <input type="radio" name="forma-pagamento" value="Pix">
+                        <i class="fa-solid fa-qrcode" aria-hidden="true"></i>
+                        <span>Pix</span>
+                    </label>
+                    <label class="forma-pagamento">
+                        <input type="radio" name="forma-pagamento" value="Cartão de crédito">
+                        <i class="fa-regular fa-credit-card" aria-hidden="true"></i>
+                        <span>Cartão de crédito</span>
+                    </label>
+                    <p class="pagamento-feedback" id="pagamento-feedback" role="status" aria-live="polite"></p>
+                    <button type="button" class="btn-confirmar" id="btn-selecionar">Selecionar</button>
+                </section>
             </aside>
         </div>
+        <div class="pagamento-overlay" id="pix-overlay" hidden>
+            <section class="pagamento-dialog" role="dialog" aria-modal="true" aria-labelledby="pix-titulo">
+                <button type="button" class="pagamento-fechar" id="fechar-pix" aria-label="Fechar formulário Pix">×</button>
+                <h2 id="pix-titulo">Pagamento via Pix</h2>
+                <form id="pix-form" novalidate>
+                    <div class="pix-qrcode" role="img" aria-label="Ícone demonstrativo de QR Code Pix">
+                        <i class="fa-solid fa-qrcode" aria-hidden="true"></i>
+                        <span>QR Code demonstrativo</span>
+                    </div>
+                    <p class="pix-aviso">Este QR é apenas ilustrativo e não recebe nem confirma pagamentos.</p>
 
-        <div id="popup" class="popup-overlay" hidden>
-            <div class="popup-box" role="dialog" aria-modal="true" aria-labelledby="popup-titulo">
-                <h2 id="popup-titulo">Compra finalizada</h2>
-                <p>Sua compra foi concluida</p>
-                <button id="fechar-popup">Fechar</button>
-            </div>
+                    <label for="pix-cpf">CPF</label>
+                    <input id="pix-cpf" name="pix-cpf" type="text" inputmode="numeric" maxlength="14"
+                        placeholder="000.000.000-00" autocomplete="off" required>
+                    <button type="submit" class="btn-confirmar">Concluir pagamento</button>
+                </form>
+            </section>
         </div>
+        <div class="pagamento-overlay" id="cartao-overlay" hidden>
+            <section class="pagamento-dialog" role="dialog" aria-modal="true" aria-labelledby="cartao-titulo">
+                <button type="button" class="pagamento-fechar" id="fechar-cartao"
+                    aria-label="Fechar pagamento com cartão">×</button>
+                <h2 id="cartao-titulo">Pagamento com cartão</h2>
+                <p class="cartao-aviso">Demonstração: use apenas um número fictício. O dado não será salvo nem enviado.</p>
+                <form id="cartao-form" novalidate>
+                    <label for="cartao-cpf">CPF</label>
+                    <input id="cartao-cpf" name="cpf" type="text" inputmode="numeric" maxlength="14"
+                        placeholder="000.000.000-00" autocomplete="off" required>
+                    <label for="cartao-numero">Número do cartão</label>
+                    <input id="cartao-numero" name="numero-cartao-demo" type="text" inputmode="numeric"
+                        maxlength="19" placeholder="0000 0000 0000 0000" autocomplete="off" required>
+                    <label for="cartao-parcelas">Parcelamento sem juros</label>
+                    <select id="cartao-parcelas" name="parcelas" required></select>
+                    <p class="cartao-total">Total: <strong id="cartao-total"></strong></p>
+                    <button type="submit" class="btn-confirmar">Concluir pagamento</button>
+                </form>
+            </section>
+        </div>
+        <p class="compra-concluida" id="compra-concluida" role="status" aria-live="polite" hidden>
+            <span>Compra concluída!</span>
+            <button type="button" id="fechar-compra-concluida" aria-label="Fechar mensagem">×</button>
+        </p>
         <div vw class="enabled">
             <div vw-access-button class="active"></div>
             <div vw-plugin-wrapper>

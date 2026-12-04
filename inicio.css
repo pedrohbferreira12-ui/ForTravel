@@ -201,7 +201,7 @@ main .botao-claro:hover {
 .form-busca {
     padding: 20px;
     display: grid;
-    grid-template-columns: minmax(150px, 1.35fr) minmax(140px, 1.25fr) repeat(2, minmax(125px, 1fr)) minmax(125px, 0.9fr) auto;
+    grid-template-columns: minmax(150px, 1.35fr) minmax(140px, 1.25fr) repeat(2, minmax(125px, 1fr)) repeat(2, minmax(125px, 0.9fr)) auto;
     align-items: end;
     gap: 14px;
     border: 1px solid #e4ded6;
@@ -350,6 +350,12 @@ main .botao-busca {
     line-height: 1.6;
 }
 
+.destino-preco {
+    margin: 0 0 14px;
+    color: #283c4c;
+    font-weight: 700;
+}
+
 .link-consulta {
     display: inline-flex;
     align-items: center;
@@ -397,8 +403,49 @@ button.btn-adicionar {
     object-fit: contain;
 }
 
-.feedback-adicionado {
-    color: #4A6F99;
+.toast-carrinho {
+    position: fixed;
+    z-index: 1100;
+    right: 16px;
+    bottom: 20px;
+    left: 16px;
+    width: min(520px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    border-radius: 8px;
+    background: #1E2223;
+    color: #fff;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+
+.toast-carrinho[hidden] {
+    display: none;
+}
+
+.toast-carrinho a {
+    color: #fff4b4;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.toast-carrinho button {
+    padding: 0 2px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.toast-carrinho button:focus-visible,
+.toast-carrinho a:focus-visible {
+    outline: 2px solid #fff4b4;
+    outline-offset: 3px;
 }
 
 .icone-carrinho:hover {
@@ -515,7 +562,7 @@ footer > a {
     line-height: 1;
 }
 
-@media (max-width: 1050px) {
+@media (max-width: 1200px) {
     .form-busca {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }

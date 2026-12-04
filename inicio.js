@@ -6,21 +6,58 @@ if (formBusca) {
     const campoIda = document.getElementById("ida");
     const campoVolta = document.getElementById("volta");
     const campoPassageiros = document.getElementById("passageiros");
+    const campoCriancas = document.getElementById("criancas");
     const cardsDestino = document.querySelectorAll(".destino-card");
     const contagemResultados = document.getElementById("resultado-contagem");
     const mensagemSemResultados = document.getElementById("sem-resultados");
+    const formatarMoeda = new Intl.NumberFormat("pt-BR", {
+        style: "currency",
+        currency: "BRL",
+    });
+
+    campoIda.addEventListener("input", () => campoVolta.setCustomValidity(""));
+    campoVolta.addEventListener("input", () => campoVolta.setCustomValidity(""));
 
     formBusca.addEventListener("submit", (evento) => {
         evento.preventDefault();
 
         const destinoSelecionado = campoDestino.value;
         const origem = campoOrigem.value.trim();
-        const dataIda = campoIda.value.split("-").reverse().join("/");
-        const dataVolta = campoVolta.value.split("-").reverse().join("/");
-        const passageiros = campoPassageiros.selectedOptions[0].textContent.trim();
+        const dataIdaISO = campoIda.value;
+        const dataVoltaISO = campoVolta.value;
+        const dataIdaPartes = dataIdaISO.split("-").map(Number);
+        const dataVoltaPartes = dataVoltaISO.split("-").map(Number);
+        const dataIdaUTC = Date.UTC(dataIdaPartes[0], dataIdaPartes[1] - 1, dataIdaPartes[2]);
+        const dataVoltaUTC = Date.UTC(dataVoltaPartes[0], dataVoltaPartes[1] - 1, dataVoltaPartes[2]);
+        const dias = Math.round((dataVoltaUTC - dataIdaUTC) / 86400000);
+        if (dias < 1) {
+            campoVolta.setCustomValidity("A data de volta deve ser posterior à data de ida.");
+            campoVolta.reportValidity();
+            return;
+        }
+
+        const dataIda = dataIdaISO.split("-").reverse().join("/");
+        const dataVolta = dataVoltaISO.split("-").reverse().join("/");
+        const adultos = Number(campoPassageiros.value);
+        const criancas = Number(campoCriancas.value);
         let totalResultados = 0;
 
         cardsDestino.forEach((card) => {
+            const botao = card.querySelector(".btn-adicionar");
+            const precoDiario = Number(botao.dataset.precoDiaria);
+            const preco = precoDiario * dias * adultos;
+            botao.dataset.preco = String(preco);
+            botao.dataset.dias = String(dias);
+            botao.dataset.ida = dataIdaISO;
+            botao.dataset.volta = dataVoltaISO;
+            botao.dataset.origem = origem;
+            botao.dataset.adultos = String(adultos);
+            botao.dataset.criancas = String(criancas);
+
+            const exibicaoPreco = card.querySelector("[data-preco-display]");
+            exibicaoPreco.textContent =
+                `${formatarMoeda.format(preco)} para ${adultos} ${adultos === 1 ? "adulto" : "adultos"} · ${dias} ${dias === 1 ? "dia" : "dias"}${criancas ? ` · ${criancas} ${criancas === 1 ? "criança grátis" : "crianças grátis"}` : ""}`;
+
             const corresponde =
                 destinoSelecionado === "todos" ||
                 card.dataset.destino === destinoSelecionado;
@@ -36,7 +73,8 @@ if (formBusca) {
                 `Saindo de: ${origem}.`,
                 `Ida: ${dataIda}.`,
                 `Volta: ${dataVolta}.`,
-                `Passageiros: ${passageiros}.`,
+                `Adultos pagantes: ${adultos}.`,
+                `Crianças menores de 12 anos (gratuitas): ${criancas}.`,
             ].join("\n");
 
             linkConsulta.href =
